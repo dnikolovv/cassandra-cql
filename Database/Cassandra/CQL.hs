@@ -463,7 +463,7 @@ setupConnection PoolState { psConfig } serverIndex server = do
 
     startTime <- getCurrentTime
 
-    ais <- getAddrInfo (Just hints) (Just host) (Just service)
+    ais <- (getAddrInfo (Just hints) (Just host) (Just service) :: IO [AddrInfo])
 
     bracketOnError (connectSocket startTime ais) (maybe (return ()) close) buildSession
 
